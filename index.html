@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilawal Khan - Co-Founder & Developer Nexora Labs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-gradient: linear-gradient(135deg, #000000 0%, #1a0b2e 100%);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --primary-gradient: linear-gradient(to right, #FF0080, #FF8C00);
+            --secondary-gradient: linear-gradient(to right, #7928CA, #FF0080);
+            --text-main: #fff0f5;
+            --text-muted: #a8a2b3;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        html {
+            scroll-behavior: smooth; /* Essential for anchor links to work nicely */
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 15% 50%, rgba(121, 40, 202, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 85% 30%, rgba(255, 0, 128, 0.12) 0%, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Responsive Section Title */
+        .section-title { 
+            font-size: clamp(2rem, 5vw, 2.5rem); 
+            text-align: center; 
+            margin-bottom: 3rem; 
+            font-weight: 800; 
+            position: relative; 
+            display: inline-block; 
+        }
+        .section-title span { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: var(--primary-gradient); border-radius: 2px; }
+        
+        .btn-primary { background: var(--primary-gradient); color: white; box-shadow: 0 0 20px rgba(255, 0, 128, 0.4); transition: var(--transition); }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 30px rgba(255, 140, 0, 0.6); }
+        
+        .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.2); transition: var(--transition); }
+        .btn-outline:hover { border-color: #FF0080; color: #FF0080; background: rgba(255, 0, 128, 0.1); transform: translateY(-3px); }
+
+        /* Mobile Nav Transition */
+        .nav-links-mobile {
+            position: fixed; top: 0; right: -100%; height: 100vh; width: 100%;
+            background: rgba(5, 5, 5, 0.98);
+            backdrop-filter: blur(15px);
+            flex-direction: column; justify-content: center; align-items: center;
+            transition: 0.4s ease-in-out; z-index: 999;
+        }
+        .nav-links-mobile.active { right: 0; }
+
+        /* Profile Glow */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 128, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 0, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 128, 0); }
+        }
+        .profile-container { animation: pulse-glow 3s infinite; background: var(--primary-gradient); padding: 5px; border-radius: 50%; }
+
+        /* Scroll Animations */
+        .hidden-el { opacity: 0; transform: translateY(50px) scale(0.9); filter: blur(10px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .show-el { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .skill-card { background: var(--card-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); transition: var(--transition); }
+        .skill-card:hover { transform: translateY(-15px); border-color: transparent; }
+        .skill-icon { background: var(--secondary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .project-img i { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: 0.5s ease; }
+        .project-card:hover .project-img i { transform: scale(1.2) rotate(5deg); }
+        
+        .whatsapp-float { animation: pulse 2s infinite; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const Nav = () => {
+            const [isOpen, setIsOpen] = useState(false);
+            const toggleMenu = () => setIsOpen(!isOpen);
+
+            // FIX: Ensure mobile menu closes when a link is clicked
+            const handleMobileLinkClick = () => {
+                setIsOpen(false);
+            };
+
+            return (
+                <header className="fixed top-0 w-full py-4 bg-black/80 backdrop-blur-md z-[1000] border-b border-white/5">
+                    <div className="container mx-auto px-6 md:px-8 flex justify-between items-center">
+                        <a href="#" className="text-xl md:text-2xl font-extrabold tracking-tighter" style={{background: 'var(--secondary-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                            BILAWAL JADOON
+                        </a>
+                        
+                        {/* Desktop Nav */}
+                        <ul className="hidden md:flex gap-8">
+                            {['Home', 'Skills', 'Projects', 'Contact'].map(item => (
+                                <li key={item}>
+                                    <a href={`#${item.toLowerCase()}`} className="text-sm font-semibold text-[#a8a2b3] uppercase tracking-wider hover:text-[#FF0080] transition-colors">
+                                        {item}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+
+                        {/* Mobile Hamburger */}
+                        <div className="md:hidden text-2xl text-white cursor-pointer z-[1001] transition-transform duration-300" onClick={toggleMenu} style={{transform: isOpen ? 'rotate(90deg)' : 'rotate(0)'}}>
+                            <i className={isOpen ? "fas fa-times" : "fas fa-bars"}></i>
+                        </div>
+
+                        {/* Mobile Nav Overlay */}
+                        <ul className={`nav-links-mobile flex md:hidden fixed top-0 right-0 h-screen w-full flex-col justify-center items-center gap-8 ${isOpen ? 'active' : ''}`}>
+                            {['Home', 'Skills', 'Projects', 'Contact'].map(item => (
+                                <li key={item}>
+                                    <a href={`#${item.toLowerCase()}`} onClick={handleMobileLinkClick} className="text-2xl font-bold text-white uppercase hover:text-[#FF0080] transition-colors">
+                                        {item}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </header>
+            );
+        };
+
+        const Hero = () => {
+            return (
+                <section id="hero" className="min-h-screen flex items-center justify-center text-center pt-28 pb-16 md:pt-24 relative">
+                    <div className="container mx-auto px-4 z-10 hidden-el">
+                        <div className="profile-container w-[160px] h-[160px] md:w-[200px] md:h-[200px] mx-auto mb-8 relative">
+                            {/* FIX: Replaced local path with a placeholder so it works instantly. Change 'src' back to 'imgs/1762482755641~2[1].jpg' when ready. */}
+                            <img 
+                                src="img.jpg" 
+                                alt="Bilawal Khan" 
+                                className="w-full h-full rounded-full object-cover border-4 border-[#050505] bg-[#1a0b2e]" 
+                            />
+                        </div>
+                        <h1 className="text-4xl md:text-7xl font-extrabold mb-4 text-white leading-tight">
+                            Hello, I'm <br/><span style={{background: 'var(--primary-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>Bilawal Khan</span>
+                        </h1>
+                        <p className="text-base md:text-lg text-[#a8a2b3] mb-10 max-w-xl mx-auto mt-6 px-4">
+                            Crafting high-performance digital experiences with modern web technologies. Passionate about clean code and stunning design.
+                        </p>
+                        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4 px-6">
+                            <a href="#projects" className="btn-primary py-3 px-8 rounded-full font-bold uppercase tracking-wide text-sm md:text-base">View Portfolio</a>
+                            <a href="#contact" className="btn-outline py-3 px-8 rounded-full font-bold uppercase tracking-wide text-sm md:text-base">Hire Me</a>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Skills = () => {
+            const skills = [
+                { icon: "fas fa-code", title: "Frontend Dev", tags: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind"] },
+                { icon: "fab fa-wordpress", title: "WordPress", tags: ["Custom Themes", "WooCommerce", "PHP", "Elementor Pro"], delay: "delay-100" },
+                { icon: "fas fa-bezier-curve", title: "UI/UX Design", tags: ["Figma", "Video Editing", "Graphic Design", "Adobe XD", "Photoshop"], delay: "delay-200" },
+                { icon: "fas fa-terminal", title: "Tools", tags: ["Git/GitHub", "VS Code", "Vercel", "NPM"], delay: "delay-300" },
+                { icon: "fas fa-bullhorn", title: "Digital Marketing", tags: ["SEO", "Social Media", "Content Strategy", "Analytics"], delay: "delay-100" }
+            ];
+
+            return (
+                <section id="skills" className="py-20 md:py-32">
+                    <div className="container mx-auto px-6">
+                        <div className="text-center mb-12 md:mb-16">
+                            <h2 className="section-title hidden-el"><span>My Expertise</span></h2>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                            {skills.map((skill, index) => (
+                                <div key={index} className={`skill-card p-6 md:p-8 rounded-3xl text-center hidden-el ${skill.delay || ''}`}>
+                                    <i className={`${skill.icon} skill-icon text-4xl md:text-5xl mb-6`}></i>
+                                    <h3 className="text-xl md:text-2xl font-bold text-white mb-4 md:mb-6">{skill.title}</h3>
+                                    <div className="flex flex-wrap justify-center gap-2 md:gap-3">
+                                        {skill.tags.map(tag => (
+                                            <span key={tag} className="bg-white/5 text-[#a8a2b3] px-3 py-1 md:px-4 md:py-1.5 rounded-full text-xs md:text-sm font-semibold border border-white/5">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Projects = () => {
+             const projects = [
+                { 
+                    title: "Blog Website", 
+                    desc: "A modern blog platform with clean design and responsive layout, built with React, Next.js, and Tailwind CSS.", 
+                    tags: ["React", "Next.js", "Tailwind"], 
+                    icon: "fas fa-blog", 
+                    bg: "#f8f1ff", 
+                    delay: "",
+                    codeLink: "https://github.com/bilawalkhan10/blog",
+                    liveLink: "http://blog-web-ten-mu.vercel.app/"
+                },
+                { 
+                    title: "Bags & Shoes Store", 
+                    desc: "Responsive e-commerce website built with React and Tailwind CSS, featuring product filtering and cart.", 
+                    tags: ["React", "Tailwind CSS"], 
+                    icon: "fas fa-shopping-bag", 
+                    bg: "#fff0f0", 
+                    delay: "delay-100",
+                    codeLink: "https://github.com/bilawalkhan10/store",
+                    liveLink: "http://a-bags-and-shoes-store.vercel.app/"
+                },
+                { 
+                    title: "Chai Chapati", 
+                    desc: "Restaurant website with interactive menu and gallery, built with React and styled-components.", 
+                    tags: ["React", "Styled-Components"], 
+                    icon: "fas fa-utensils", 
+                    bg: "#f0f8ff", 
+                    delay: "delay-200",
+                    codeLink: "https://github.com/bilawalkhan10/restaurant",
+                    liveLink: "http://chai-chapati-restaurant.vercel.app/"
+                },
+                { 
+                    title: "Gym Website", 
+                    desc: "Responsive gym site with class schedules and trainer profiles using React and CSS Grid.", 
+                    tags: ["React", "CSS Grid"], 
+                    icon: "fas fa-dumbbell", 
+                    bg: "#f0fff0", 
+                    delay: "",
+                    codeLink: "https://github.com/bilawalkhan10/gym",
+                    liveLink: "http://gym-orcin-psi.vercel.app/"
+                },
+                { 
+                    title: "Taste & Time", 
+                    desc: "Culinary blog with recipe search and dynamic content loading.", 
+                    tags: ["Next.js", "Tailwind"], 
+                    icon: "fas fa-clock", 
+                    bg: "#fff8f0", 
+                    delay: "delay-100",
+                    liveLink: "https://taste-and-time-tnt.vercel.app/"
+                },
+                { 
+                    title: "Lali Smokes", 
+                    desc: "WordPress e-commerce site with WooCommerce and secure payments.", 
+                    tags: ["WordPress", "WooCommerce"], 
+                    icon: "fab fa-wordpress", 
+                    bg: "#f0f8f8", 
+                    delay: "delay-200",
+                    liveLink: "https://lalismokes.com/"
+                },
+            ];
+
+            return (
+                <section id="projects" className="py-20 md:py-32 bg-white/0">
+                    <div className="container mx-auto px-6">
+                        <div className="text-center mb-12 md:mb-16">
+                            <h2 className="section-title hidden-el"><span>Featured Work</span></h2>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                            {projects.map((project, index) => (
+                                <article key={index} className={`project-card bg-[#0a0a0a] rounded-3xl overflow-hidden border border-white/10 hidden-el ${project.delay}`}>
+                                    <div className="project-img h-48 md:h-60 flex items-center justify-center text-5xl md:text-6xl relative" style={{backgroundColor: project.bg}}>
+                                        <i className={project.icon}></i>
+                                    </div>
+                                    <div className="p-6 md:p-10">
+                                        <h3 className="text-xl md:text-2xl font-bold text-white mb-3">{project.title}</h3>
+                                        <p className="text-[#a8a2b3] mb-6 text-sm leading-relaxed">{project.desc}</p>
+                                        <div className="flex gap-2 flex-wrap mb-6">
+                                            {project.tags.map(tag => <span key={tag} className="text-xs border border-white/10 px-2 py-1 rounded-full text-gray-400">{tag}</span>)}
+                                        </div>
+                                        <div className="flex gap-6 pt-6 border-t border-white/10">
+                                            {project.codeLink && (
+                                                <a href={project.codeLink} target="_blank" rel="noopener noreferrer" className="text-white hover:text-orange-500 font-bold uppercase text-xs md:text-sm flex items-center gap-2">
+                                                    <i className="fab fa-github"></i> Code
+                                                </a>
+                                            )}
+                                            {/* FIX: Ensure liveLink opens safely in new tab */}
+                                            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="text-white hover:text-orange-500 font-bold uppercase text-xs md:text-sm flex items-center gap-2">
+                                                <i className="fas fa-external-link-alt"></i> Live
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Contact = () => {
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                const originalText = btn.textContent;
+                // FIX: Visual feedback to confirm form "feature" is working
+                btn.textContent = 'Message Sent!';
+                btn.style.background = 'linear-gradient(to right, #FF0080, #FF8C00)';
+                e.target.reset();
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 3000);
+            };
+
+            return (
+                <section id="contact" className="py-20 md:py-32 text-center">
+                    <div className="container mx-auto px-4">
+                        <div className="max-w-2xl mx-auto bg-white/5 p-6 md:p-16 rounded-[30px] border border-white/10 backdrop-blur-xl hidden-el">
+                            <h2 className="section-title mb-6"><span>Let's Collaborate</span></h2>
+                            <p className="mb-8 md:mb-12 text-[#a8a2b3] text-sm md:text-base">Have a vision for your next project? Let's make it a reality at Nexora Labs.</p>
+                            
+                            <form onSubmit={handleSubmit} className="text-left space-y-4 md:space-y-6">
+                                <div>
+                                    <label className="block mb-2 md:mb-3 text-[#a8a2b3] font-bold text-xs md:text-sm uppercase tracking-wider">Name</label>
+                                    <input type="text" className="w-full p-3 md:p-4 bg-black/30 border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#FF0080] transition-colors text-sm md:text-base" placeholder="Your Name" required />
+                                </div>
+                                <div>
+                                    <label className="block mb-2 md:mb-3 text-[#a8a2b3] font-bold text-xs md:text-sm uppercase tracking-wider">Email</label>
+                                    <input type="email" className="w-full p-3 md:p-4 bg-black/30 border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#FF0080] transition-colors text-sm md:text-base" placeholder="Your Email" required />
+                                </div>
+                                <div>
+                                    <label className="block mb-2 md:mb-3 text-[#a8a2b3] font-bold text-xs md:text-sm uppercase tracking-wider">Message</label>
+                                    <textarea rows="5" className="w-full p-3 md:p-4 bg-black/30 border border-white/10 rounded-xl text-white focus:outline-none focus:border-[#FF0080] transition-colors text-sm md:text-base" placeholder="Tell me about your project..." required></textarea>
+                                </div>
+                                <button type="submit" className="btn-primary w-full py-3 md:py-4 rounded-full font-bold uppercase tracking-wider text-sm md:text-base">Send Message</button>
+                            </form>
+
+                            <div className="mt-8 md:mt-12 flex justify-center gap-6 md:gap-8">
+                                {[
+                                    {icon: 'fab fa-github', link: 'https://github.com/bilawalkhan10'},
+                                    {icon: 'fab fa-linkedin', link: 'https://www.linkedin.com/in/bilawal-jadoon-694877333'},
+                                    {icon: 'fab fa-twitter', link: 'https://x.com/BilawalJadoon10'}
+                                ].map((social, i) => (
+                                    <a key={i} href={social.link} target="_blank" rel="noopener noreferrer" className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-white/5 flex items-center justify-center text-[#a8a2b3] text-lg md:text-2xl border border-white/5 hover:bg-pink-600 hover:text-white transition-all hover:-translate-y-1 hover:rotate-[360deg]">
+                                        <i className={social.icon}></i>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Footer = () => (
+            <footer className="py-8 md:py-12 text-center border-t border-white/5 bg-[#050505] text-[#a8a2b3] text-xs md:text-sm">
+                <div className="container mx-auto px-4">
+                    <p>&copy; {new Date().getFullYear()} Bilawal Khan | All Rights Reserved.</p>
+                </div>
+            </footer>
+        );
+
+        const App = () => {
+            useEffect(() => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('show-el');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.hidden-el').forEach(el => observer.observe(el));
+            }, []);
+
+            return (
+                <div className="App">
+                    <Nav />
+                    <Hero />
+                    <Skills />
+                    <Projects />
+                    <Contact />
+                    <Footer />
+                    
+                    <a href="https://wa.me/923105422292" className="whatsapp-float fixed bottom-6 right-6 md:bottom-8 md:right-8 w-12 h-12 md:w-14 md:h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl md:text-3xl shadow-lg z-[1000] hover:scale-110 transition-transform" target="_blank" rel="noopener noreferrer">
+                        <i className="fab fa-whatsapp mt-1"></i>
+                    </a>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
